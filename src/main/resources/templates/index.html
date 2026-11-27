@@ -3,43 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Inteligente - Predicción de Compras</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Mercado Inteligente AI | Smart Grocery</title>
+    <!-- Fuente moderna Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5.3 e Íconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f3f6f4;
+            color: #1e293b;
+        }
+        .hero-header {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+            color: white;
+            padding: 2.5rem 0 4.5rem 0;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+        }
+        .main-container {
+            margin-top: -3.2rem;
+        }
+        .ai-section-card {
+            border: none;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 30px rgba(6, 78, 59, 0.08);
+            background: #ffffff;
+        }
+        .product-ai-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            transition: all 0.25s ease;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+        .product-ai-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(4, 120, 87, 0.12);
+            border-color: #10b981;
+        }
+        .category-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background-color: #ecfdf5;
+            color: #047857;
+        }
+        .btn-buy-ai {
+            background-color: #059669;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            padding: 0.6rem 1rem;
+            transition: background-color 0.2s;
+        }
+        .btn-buy-ai:hover {
+            background-color: #047857;
+        }
+        .catalog-card {
+            border: none;
+            border-radius: 1.25rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .table thead th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem;
+        }
+        .table tbody td {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .search-input {
+            border-radius: 0.75rem;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+        }
+        .search-input:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+        }
+    </style>
 </head>
-<body class="bg-light">
+<body>
 
-<nav class="navbar navbar-dark bg-primary mb-4 shadow-sm">
+<!-- ENCABEZADO HERO -->
+<header class="hero-header shadow-sm">
     <div class="container">
-        <span class="navbar-brand mb-0 h1">🛒 Mercado Inteligente AI</span>
-        <span class="text-white small">Motor de Predicción de Recompra</span>
-    </div>
-</nav>
-
-<div class="container">
-    <!-- SECCIÓN INTELIGENTE: PREDICCIONES -->
-    <div class="card border-success mb-5 shadow-sm">
-        <div class="card-header bg-success text-white fw-bold">
-            ✨ Predicción Inteligente: Productos que probablemente necesites hoy
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="badge bg-warning text-dark fw-semibold rounded-pill px-3">
+                        <i class="bi bi-stars me-1"></i> IA Predictiva Activa
+                    </span>
+                </div>
+                <h1 class="h3 fw-bold mb-1">Mercado Inteligente</h1>
+                <p class="mb-0 text-white-50 small">Sistema autónomo de reposición basado en hábitos y frecuencia de consumo</p>
+            </div>
+            <div class="mt-3 mt-md-0 text-md-end">
+                <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 px-3 py-2 rounded-3">
+                    <i class="bi bi-cpu me-1"></i> Motor de Predicción v2.0
+                </span>
+            </div>
         </div>
-        <div class="card-body">
-            <p class="text-muted small">Calculado en tiempo real según tu ciclo de consumo habitual y frecuencia histórica.</p>
-            <div class="row">
-                <div class="col-md-4 mb-3" th:each="sug : ${sugerencias}">
-                    <div class="card h-100 border-success bg-success-subtle">
-                        <div class="card-body">
-                            <span class="badge bg-success mb-2" th:text="${sug.categoria}">Categoría</span>
-                            <h5 class="card-title" th:text="${sug.nombre}">Producto</h5>
-                            <p class="card-text mb-1"><strong>Precio:</strong> S/ <span th:text="${#numbers.formatDecimal(sug.precio, 1, 2)}">0.00</span></p>
-                            <p class="card-text small text-muted mb-1">
-                                Ciclo habitual: cada <span th:text="${sug.frecuenciaDiasPromedio}">0</span> días
-                            </p>
-                            <p class="card-text small text-muted">
-                                Última compra: <span th:text="${sug.ultimaCompra}">Fecha</span>
-                            </p>
+    </div>
+</header>
+
+<div class="container main-container pb-5">
+
+    <!-- TARJETA PRINCIPAL DE PREDICCIONES -->
+    <div class="card ai-section-card p-4 mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="h5 fw-bold text-dark mb-1">
+                    <i class="bi bi-magic text-success me-2"></i>Sugerencias de Recompra para Hoy
+                </h2>
+                <p class="text-muted small mb-0">Artículos detectados con alta probabilidad de agotamiento en tu despensa.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-md-4" th:each="sug, iter : ${sugerencias}">
+                <div class="card product-ai-card h-100 p-3">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="category-pill" th:text="${sug.categoria}">Categoría</span>
+                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2 py-1 small fw-semibold">
+                                <i class="bi bi-fire"></i> Top #<span th:text="${iter.count}">1</span>
+                            </span>
                         </div>
-                        <div class="card-footer bg-transparent border-0">
+
+                        <h5 class="fw-bold text-dark mb-1" th:text="${sug.nombre}">Nombre del Producto</h5>
+                        <div class="fs-4 fw-bold text-success mb-3">
+                            S/ <span th:text="${#numbers.formatDecimal(sug.precio, 1, 2)}">0.00</span>
+                        </div>
+
+                        <div class="bg-light rounded-3 p-2 mb-3 small text-secondary">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span><i class="bi bi-arrow-repeat me-1"></i>Ciclo habitual:</span>
+                                <strong class="text-dark">Cada <span th:text="${sug.frecuenciaDiasPromedio}">0</span> días</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span><i class="bi bi-calendar-check me-1"></i>Última compra:</span>
+                                <strong class="text-dark" th:text="${sug.ultimaCompra}">2026-11-20</strong>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto">
                             <form th:action="@{/comprar/{id}(id=${sug.id})}" method="post">
-                                <button type="submit" class="btn btn-success w-100">Comprar ahora</button>
+                                <button type="submit" class="btn btn-primary btn-buy-ai w-100 text-white">
+                                    <i class="bi bi-bag-check me-1"></i> Reponer Ahora
+                                </button>
                             </form>
                         </div>
                     </div>
@@ -48,41 +172,90 @@
         </div>
     </div>
 
-    <!-- CATÁLOGO COMPLETO -->
-    <h4 class="mb-3">Catálogo Completo del Mercado</h4>
-    <div class="table-responsive bg-white rounded shadow-sm p-3">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>Producto</th>
-                    <th>Categoría</th>
-                    <th>Precio</th>
-                    <th>Stock</th>
-                    <th>Veces Comprado</th>
-                    <th>Última Compra</th>
-                    <th>Acción</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="prod : ${productos}">
-                    <td class="fw-semibold" th:text="${prod.nombre}">Nombre</td>
-                    <td><span class="badge bg-secondary" th:text="${prod.categoria}">Cat</span></td>
-                    <td>S/ <span th:text="${#numbers.formatDecimal(prod.precio, 1, 2)}">0.00</span></td>
-                    <td th:text="${prod.stock}">10</td>
-                    <td th:text="${prod.vecesComprado}">5</td>
-                    <td th:text="${prod.ultimaCompra}">2026-11-20</td>
-                    <td>
-                        <form th:action="@{/comprar/{id}(id=${prod.id})}" method="post">
-                            <button type="submit" class="btn btn-outline-primary btn-sm" th:disabled="${prod.stock == 0}">
-                                Comprar
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+    <!-- CATÁLOGO GENERAL CON BUSCADOR -->
+    <div class="card catalog-card bg-white p-4">
+        <div class="row align-items-center mb-4 g-3">
+            <div class="col-md-6">
+                <h3 class="h5 fw-bold mb-1">Inventario General del Mercado</h3>
+                <p class="text-muted small mb-0">Explora todos los productos y registra nuevas compras para entrenar el algoritmo.</p>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 rounded-start-3 text-muted">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" id="buscadorProductos" class="form-control border-start-0 search-input" 
+                           placeholder="Buscar producto o categoría..." onkeyup="filtrarTabla()">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="tablaCatalogo">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock Disponible</th>
+                        <th>Historial</th>
+                        <th>Última Compra</th>
+                        <th class="text-end">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="prod : ${productos}">
+                        <td>
+                            <div class="fw-bold text-dark" th:text="${prod.nombre}">Nombre</div>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill px-3 py-1" 
+                                  th:text="${prod.categoria}">Categoría</span>
+                        </td>
+                        <td class="fw-semibold text-dark">
+                            S/ <span th:text="${#numbers.formatDecimal(prod.precio, 1, 2)}">0.00</span>
+                        </td>
+                        <td>
+                            <span th:if="${prod.stock > 5}" class="text-success fw-medium">
+                                <i class="bi bi-check-circle-fill me-1 small"></i><span th:text="${prod.stock}">10</span> unid.
+                            </span>
+                            <span th:if="${prod.stock <= 5 and prod.stock > 0}" class="text-warning fw-medium">
+                                <i class="bi bi-exclamation-circle-fill me-1 small"></i><span th:text="${prod.stock}">3</span> unid.
+                            </span>
+                            <span th:if="${prod.stock == 0}" class="text-danger fw-medium">
+                                <i class="bi bi-x-circle-fill me-1 small"></i>Agotado
+                            </span>
+                        </td>
+                        <td class="text-muted small">
+                            <span th:text="${prod.vecesComprado}">5</span> compras
+                        </td>
+                        <td class="text-muted small" th:text="${prod.ultimaCompra}">2026-11-20</td>
+                        <td class="text-end">
+                            <form th:action="@{/comprar/{id}(id=${prod.id})}" method="post">
+                                <button type="submit" class="btn btn-outline-success btn-sm rounded-3 px-3 fw-medium" 
+                                        th:disabled="${prod.stock == 0}">
+                                    <i class="bi bi-cart-plus me-1"></i>Comprar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
+
+<script>
+    function filtrarTabla() {
+        const filtro = document.getElementById("buscadorProductos").value.toLowerCase();
+        const filas = document.querySelectorAll("#tablaCatalogo tbody tr");
+        
+        filas.forEach(fila => {
+            const textoFila = fila.innerText.toLowerCase();
+            fila.style.display = textoFila.includes(filtro) ? "" : "none";
+        });
+    }
+</script>
 
 </body>
 </html>
